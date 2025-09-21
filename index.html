@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ramo de flores amarillas — Te amo</title>
+  <style>
+    :root{
+      --bg:#f8f6ee;
+      --stem:#2f7a3e;
+      --petal:#ffd65a;
+      --center:#c77b2b;
+      --ribbon:#d23a6a;
+      --shadow: rgba(0,0,0,0.12);
+    }
+
+    html,body{
+      height:100%;margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    }
+    body{
+      background:linear-gradient(180deg,var(--bg),#fff);
+      display:flex;align-items:center;justify-content:center;
+      padding:20px;
+    }
+
+    .stage{
+      width:760px;max-width:100%;
+      background:linear-gradient(180deg,#ffffffcc, #fff);
+      border-radius:20px;
+      box-shadow:0 10px 30px var(--shadow);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    h1.signature{
+      position:absolute;left:16px;top:10px;
+      font-size:16px;margin:0;color:#5b5b5b;opacity:0.9;
+    }
+
+    .scene{
+      display:flex;gap:20px;flex-wrap:wrap;
+      align-items:center;justify-content:center;
+      padding:20px;
+    }
+
+    /* Bouquet container */
+    .bouquet{
+      position:relative;
+      width:360px;max-width:100%;
+      height:420px;
+      display:flex;align-items:flex-end;justify-content:center;
+    }
+
+    /* Stems */
+    .stem{
+      position:absolute;bottom:48px;width:8px;border-radius:8px;
+      background:linear-gradient(180deg,var(--stem),#1f5b2e);
+      box-shadow:0 4px 8px rgba(0,0,0,0.06);
+      transform-origin:bottom center;
+    }
+    .stem.s1{height:240px;left:52%;transform:rotate(-6deg)}
+    .stem.s2{height:235px;left:60%;transform:rotate(6deg)}
+    .stem.s3{height:220px;left:56%;transform:rotate(-1deg)}
+
+    /* Flowers */
+    .flower{
+      position:absolute;display:grid;place-items:center;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+      transition:transform .5s ease;
+    }
+    .flower .petals{
+      width:110px;height:110px;position:relative;
+    }
+    .petal{
+      position:absolute;width:46%;height:46%;
+      left:27%;top:2%;
+      border-radius:50% 50% 20% 20%/60% 60% 40% 40%;
+      background:var(--petal);
+      transform-origin:50% 100%;
+      box-shadow:inset 0 -6px 8px rgba(0,0,0,0.06);
+    }
+    .petal.p1{transform:rotate(0deg) translateY(-6px)}
+    .petal.p2{transform:rotate(60deg) translateY(-6px)}
+    .petal.p3{transform:rotate(120deg) translateY(-6px)}
+    .petal.p4{transform:rotate(180deg) translateY(-6px)}
+    .petal.p5{transform:rotate(240deg) translateY(-6px)}
+    .petal.p6{transform:rotate(300deg) translateY(-6px)}
+
+    .center{
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      width:34px;height:34px;border-radius:50%;
+      background:var(--center);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;letter-spacing:0.6px;
+    }
+
+    /* positions */
+    .flower.f1{left:24%;bottom:300px}
+    .flower.f2{left:46%;bottom:330px}
+    .flower.f3{left:68%;bottom:295px}
+    .flower.f4{left:38%;bottom:250px}
+    .flower.f5{left:56%;bottom:260px}
+
+    /* Leaves */
+    .leaf{
+      position:absolute;bottom:170px;width:110px;height:60px;
+      border-radius:60px 60px 20px 20px;
+      background:linear-gradient(180deg,#2f8a49,#1f5b2e);
+      transform-origin:left center;
+      box-shadow:inset 0 -6px 8px rgba(0,0,0,0.06);
+    }
+    .leaf.l1{left:12%;transform:rotate(-18deg)}
+    .leaf.l2{right:12%;transform:rotate(18deg)}
+
+    /* Ribbon */
+    .ribbon{
+      position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+      display:flex;gap:6px;align-items:center;
+    }
+    .ribbon .wrap{
+      width:130px;height:36px;background:linear-gradient(90deg,var(--ribbon),#b32a5b);
+      border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    }
+    .ribbon .tail{
+      width:40px;height:40px;background:linear-gradient(180deg,var(--ribbon),#9e2a50);
+      clip-path:polygon(0 0,100% 50%,0 100%);
+    }
+
+    /* Card */
+    .message-card{
+      width:280px;min-height:100px;border-radius:12px;
+      padding:16px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:10px;
+      background:#fff;box-shadow:0 10px 24px rgba(0,0,0,0.06);
+    }
+    .message-card p{margin:0;font-size:18px;color:#444;text-align:center}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:#f3f3f3;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,0.04);font-weight:600}
+
+    /* Animations */
+    @keyframes sway1{0%{transform:rotate(-6deg)}50%{transform:rotate(-2deg)}100%{transform:rotate(-6deg)}}
+    @keyframes sway2{0%{transform:rotate(6deg)}50%{transform:rotate(2deg)}100%{transform:rotate(6deg)}}
+    @keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    .stem.s1{animation:sway1 4.2s ease-in-out infinite}
+    .stem.s2{animation:sway2 4.6s ease-in-out infinite}
+    .stem.s3{animation:sway1 5s ease-in-out infinite}
+    .flower{animation:bob 5s ease-in-out infinite}
+
+    /* Phrase */
+    .phrase{text-align:center;margin-top:20px}
+    .phrase .big{font-family:'Georgia',serif;font-size:32px;color:#2b2b2b;margin:0}
+    .phrase .sub{font-size:16px;color:#6b6b6b;margin:6px 0 0}
+
+    /* Responsive */
+    /* Responsive ajuste: que escale proporcional */
+    @media (max-width:600px){
+      .bouquet{max-width:280px}
+      .flower .petals{width:70px;height:70px}
+      .center{width:22px;height:22px;font-size:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    
+
+    <div class="scene">
+      <div class="bouquet" id="bouquet">
+        <div class="stem s1"></div>
+        <div class="stem s2"></div>
+        <div class="stem s3"></div>
+
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
+
+        <div class="flower f1" data-word="Te amo">
+          <div class="petals">
+            <div class="petal p1"></div><div class="petal p2"></div>
+            <div class="petal p3"></div><div class="petal p4"></div>
+            <div class="petal p5"></div><div class="petal p6"></div>
+            <div class="center">♥</div>
+          </div>
+        </div>
+
+        <div class="flower f2" data-word="Te adoro">
+          <div class="petals">
+            <div class="petal p1"></div><div class="petal p2"></div>
+            <div class="petal p3"></div><div class="petal p4"></div>
+            <div class="petal p5"></div><div class="petal p6"></div>
+            <div class="center">♡</div>
+          </div>
+        </div>
+
+        <div class="flower f3" data-word="Eres mi sol">
+          <div class="petals">
+            <div class="petal p1"></div><div class="petal p2"></div>
+            <div class="petal p3"></div><div class="petal p4"></div>
+            <div class="petal p5"></div><div class="petal p6"></div>
+            <div class="center">☼</div>
+          </div>
+        </div>
+
+        <div class="flower f4" data-word="Te quiero">
+          <div class="petals">
+            <div class="petal p1"></div><div class="petal p2"></div>
+            <div class="petal p3"></div><div class="petal p4"></div>
+            <div class="petal p5"></div><div class="petal p6"></div>
+            <div class="center">❤</div>
+          </div>
+        </div>
+
+        <div class="flower f5" data-word="Siempre">
+          <div class="petals">
+            <div class="petal p1"></div><div class="petal p2"></div>
+            <div class="petal p3"></div><div class="petal p4"></div>
+            <div class="petal p5"></div><div class="petal p6"></div>
+            <div class="center">✶</div>
+          </div>
+        </div>
+
+        <div class="ribbon"><div class="wrap"></div><div class="tail"></div></div>
+      </div>
+
+      <div class="message-card">
+     
+        <div class="controls">
+          <button class="btn" id="showBtn">Presione aqui</button>
+          <button class="btn" id="surpriseBtn">Presione aqui</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="phrase" id="phraseBox" aria-live="polite">
+      <p class="big" id="bigPhrase"></p>
+      <p class="sub">Con mucho amor de Jorge Andino</p>
+    </div>
+  </div>
+
+  <script>
+    const bouquet = document.getElementById('bouquet');
+    const big = document.getElementById('bigPhrase');
+    const typed = document.getElementById('typed');
+    const showBtn = document.getElementById('showBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+
+    function typeText(text, target, speed=70){
+      target.textContent = '';
+      let i = 0;
+      const t = setInterval(()=>{
+        target.textContent += text[i] || '';
+        i++;
+        if(i>text.length){ clearInterval(t); }
+      }, speed);
+    }
+
+    bouquet.addEventListener('click', ()=>{
+      const flowers = Array.from(document.querySelectorAll('.flower'));
+      const pick = flowers[Math.floor(Math.random()*flowers.length)];
+      const text = pick.getAttribute('data-word') || 'Te amo';
+      typeText(text, big, 80);
+      typed.textContent = 'Has hecho que florezca...';
+      const center = pick.querySelector('.center');
+      center.style.transform = 'translate(-50%,-50%) scale(1.25)';
+      setTimeout(()=> center.style.transform = 'translate(-50%,-50%)', 500);
+    });
+
+    showBtn.addEventListener('click', ()=>{
+      typeText('Te amo', big, 70);
+      typed.textContent = 'Un simple y poderoso mensaje';
+    });
+
+    surpriseBtn.addEventListener('click', ()=>{
+      const flowers = Array.from(document.querySelectorAll('.flower'));
+      let i=0;
+      typed.textContent = 'Sorpresa...';
+      (function next(){
+        if(i>=flowers.length) return;
+        const text = flowers[i].getAttribute('data-word') || '';
+        typeText(text, big, 60);
+        i++;
+        setTimeout(next, 900);
+      })();
+    });
+  </script>
+</body>
+</html>
